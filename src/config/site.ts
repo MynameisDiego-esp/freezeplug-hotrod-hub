@@ -5,7 +5,7 @@
 export const SITE = {
   name: "PROKAR",
   legalName: "PROKAR – Tapones Monobloque",
-  url: "https://prokar.mx", // TODO: confirmar dominio final en Hostinger
+  url: "https://prokar.mx",
   slogan: "Tapones de congelación monobloque para motores de alto rendimiento",
 };
 
