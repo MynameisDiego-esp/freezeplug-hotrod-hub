@@ -6,6 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Label } from "@/components/ui/label";
 import { Mail, MessageSquare } from "lucide-react";
 import { toast } from "sonner";
+import { mailtoUrl } from "@/config/site";
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
@@ -18,9 +19,10 @@ const ContactForm = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    const mailtoLink = `mailto:prokarplugs@gmail.com.com?subject=Solicitud de Información de ${formData.name}&body=Nombre: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0ATeléfono: ${formData.phone}%0D%0A%0D%0AMensaje:%0D%0A${formData.message}`;
-    
-    window.location.href = mailtoLink;
+    window.location.href = mailtoUrl(
+      `Solicitud de Información de ${formData.name}`,
+      `Nombre: ${formData.name}\nEmail: ${formData.email}\nTeléfono: ${formData.phone}\n\nMensaje:\n${formData.message}`
+    );
     
     toast.success("Abriendo cliente de correo...", {
       description: "Se abrirá tu aplicación de correo predeterminada"

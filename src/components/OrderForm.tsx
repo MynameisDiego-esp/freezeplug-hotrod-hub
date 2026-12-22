@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ShoppingCart, Info, Trash2 } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
+import { mailtoUrl } from "@/config/site";
 
 const OrderForm = () => {
   const { items, removeItem, getTotalItems, clearCart } = useCart();
@@ -82,9 +83,7 @@ Producto de interés adicional: ${formData.product}
 Cantidad estimada adicional: ${formData.quantity} unidades
 Detalles: ${formData.notes}`;
     
-    const mailtoLink = `mailto:orders@freezeplugs.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    
-    window.location.href = mailtoLink;
+    window.location.href = mailtoUrl(subject, body);
     
     toast.success(tipo === 'cotizacion' ? "¡Cotización Solicitada!" : "¡Información Solicitada!", {
       description: "Se abrirá tu cliente de correo para completar el envío"

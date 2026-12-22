@@ -14,11 +14,13 @@ const Index = () => {
   const location = useLocation();
 
   useEffect(() => {
-    if (location.state?.scrollTo) {
-      const element = document.getElementById(location.state.scrollTo);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
+    // Soporta navegar con state ({ scrollTo }) o con hash (/#contact)
+    const target = location.state?.scrollTo || location.hash.replace("#", "");
+    if (target) {
+      const timer = setTimeout(() => {
+        document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' });
+      }, 50);
+      return () => clearTimeout(timer);
     }
   }, [location]);
 

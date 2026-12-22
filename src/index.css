@@ -115,3 +115,8 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+/* Que el encabezado fijo no tape la sección al saltar a ella (#contact, #order-form...) */
+section[id] {
+  scroll-margin-top: 7rem;
+}

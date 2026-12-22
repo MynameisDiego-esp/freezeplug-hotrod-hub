@@ -440,7 +440,7 @@ const SetsCatalog = () => {
                 <AccordionTrigger className="px-6 py-4 hover:bg-muted/50 text-xl font-bold">
                   {brand.marca}
                 </AccordionTrigger>
-                <AccordionContent className="px-6 pb-6">
+                <AccordionContent forceMount className="px-6 pb-6">
                   <div className="overflow-x-auto">
                     <Table>
                       <TableHeader>

@@ -1,3 +1,37 @@
+# PROKAR – sitio web
+
+## Datos de contacto y dominio
+
+Todo está en [`src/config/site.ts`](src/config/site.ts): dominio, correo, WhatsApp, teléfono y dirección.
+Si un dato está vacío, no se muestra en el sitio (por ejemplo, el botón de WhatsApp).
+
+Títulos y descripciones de cada página (SEO): [`src/config/seo.ts`](src/config/seo.ts).
+
+## Compilar
+
+```sh
+npm install
+npm run build
+```
+
+`npm run build` genera la carpeta `dist/` con:
+
+- un HTML ya armado por página (`/`, `/catalogo-sets`, `/plugs-individuales`) para que Google lea el contenido,
+- `sitemap.xml`, `robots.txt`, `404.html`,
+- `.htaccess` para Hostinger (HTTPS, sin www, rutas de las páginas, caché y compresión).
+
+## Publicar en Hostinger
+
+1. `npm run build`
+2. En hPanel → **Administrador de archivos**, abre `public_html` del dominio y borra lo que tenga.
+3. Sube **el contenido** de `dist/` (no la carpeta en sí), incluido el archivo oculto `.htaccess`.
+4. En hPanel activa el **SSL** del dominio.
+5. En [Google Search Console](https://search.google.com/search-console) agrega el dominio y envía `https://TU-DOMINIO/sitemap.xml`.
+
+Para probar el build en local: `python -m http.server 4174 --directory dist` y abre http://localhost:4174
+
+---
+
 # Welcome to your Lovable project
 
 ## Project info

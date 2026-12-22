@@ -1,11 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import logoProkar from "@/assets/logo-prokar-new.png";
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const isHome = location.pathname === "/";
   const scrollToSection = (id: string) => {
     if (isHome) {
@@ -13,7 +14,7 @@ const Header = () => {
         behavior: "smooth",
       });
     } else {
-      window.location.href = `/#${id}`;
+      navigate("/", { state: { scrollTo: id } });
     }
     setIsMenuOpen(false);
   };
@@ -79,7 +80,7 @@ const Header = () => {
             <Button
               variant="racing"
               size="sm"
-              onClick={() => (isHome ? scrollToSection("contact") : (window.location.href = "/#contact"))}
+              onClick={() => scrollToSection("contact")}
             >
               CONTACTO
             </Button>
@@ -172,7 +173,7 @@ const Header = () => {
               variant="racing"
               size="sm"
               className="w-full"
-              onClick={() => (isHome ? scrollToSection("contact") : (window.location.href = "/#contact"))}
+              onClick={() => scrollToSection("contact")}
             >
               CONTACTO
             </Button>

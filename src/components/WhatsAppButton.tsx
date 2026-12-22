@@ -1,25 +1,21 @@
 import { MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { whatsappUrl } from "@/config/site";
 
 const WhatsAppButton = () => {
-  const phoneNumber = "**********"; // Replace with actual WhatsApp number
-  const message = "Hello! I'm interested in your freeze plugs.";
-
-  const handleWhatsAppClick = () => {
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(url, "_blank");
-  };
+  const url = whatsappUrl();
+  // Sin número configurado en src/config/site.ts no mostramos un botón roto.
+  if (!url) return null;
 
   return (
-    <Button
-      onClick={handleWhatsAppClick}
-      variant="racing"
-      size="lg"
-      className="fixed bottom-6 right-6 z-50 rounded-full w-16 h-16 shadow-2xl hover:scale-110 transition-transform"
-      aria-label="Contact us on WhatsApp"
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="fixed bottom-6 right-6 z-50 rounded-full w-16 h-16 shadow-2xl hover:scale-110 transition-transform bg-[#25D366] text-white flex items-center justify-center"
+      aria-label="Escríbenos por WhatsApp"
     >
       <MessageCircle className="w-7 h-7" />
-    </Button>
+    </a>
   );
 };
 

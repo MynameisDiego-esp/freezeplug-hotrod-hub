@@ -26,7 +26,7 @@ const PlugsIndividuales = () => {
     "Acero Inoxidable": "Stainless Steel Cup Plugs",
     "Oro y Zinc": "Brass Cup Plugs",
     "Acero": "Steel Metric Cup Plugs",
-    "Bronce": "Copper Cup Plugs"
+    "Bronce": "Brass Metric Cup Plugs" // TODO: confirmar categoría de "Bronce"
   };
   
   const filteredCategories = usePlugsFilter(plugsData, searchTerm);

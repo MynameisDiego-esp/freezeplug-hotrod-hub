@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, ReactNode } from 'react';
 
 export interface CartItem {
   id: string;
@@ -32,11 +32,28 @@ const BINARY_SEGMENTS = [
 
 const MIN_BINARY_SEGMENTS = 100;
 const MIN_TOTAL_ORDER = 500;
+const CART_STORAGE_KEY = 'prokar-cart';
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [items, setItems] = useState<CartItem[]>([]);
+  const loaded = useRef(false);
+
+  // Guardar el carrito en el navegador para que no se pierda al recargar.
+  // Se lee en un efecto (no en el estado inicial) para que coincida con el HTML pre-generado.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(CART_STORAGE_KEY);
+      if (saved) setItems(JSON.parse(saved));
+    } catch { /* carrito guardado inválido: se ignora */ }
+    loaded.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!loaded.current) return;
+    try { localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items)); } catch { /* sin espacio / modo privado */ }
+  }, [items]);
 
   const addItem = (item: Omit<CartItem, 'quantity'>) => {
     setItems(prev => {
@@ -46,7 +63,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
           i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
         );
       }
-      return [...prev, { ...item, quantity: 0 }];
+      return [...prev, { ...item, quantity: 1 }];
     });
   };
 
@@ -56,7 +73,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   const updateQuantity = (id: string, quantity: number) => {
     setItems(prev =>
-      prev.map(item => (item.id === id ? { ...item, quantity } : item))
+      prev.map(item => (item.id === id ? { ...item, quantity: Math.max(0, quantity) } : item))
     );
   };
 
@@ -90,6 +107,12 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   const canSubmitOrder = () => {
     const totalPlugs = getTotalPlugs();
     const binarySegmentCount = getBinarySegmentCount();
+
+    // Las reglas de mínimo aplican a tapones individuales. Un pedido solo de sets
+    // o productos puede pasar directo a solicitar cotización.
+    if (totalPlugs === 0) {
+      return { valid: items.some(item => item.quantity > 0) };
+    }
 
     if (totalPlugs < MIN_TOTAL_ORDER) {
       return {

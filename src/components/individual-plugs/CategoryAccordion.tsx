@@ -42,7 +42,7 @@ export const CategoryAccordion = ({
           </p>
         </div>
       </AccordionTrigger>
-      <AccordionContent className="p-4 border-t border-border space-y-6">
+      <AccordionContent forceMount className="p-4 border-t border-border space-y-6">
         {category.items.reduce((acc, plug, plugIndex) => {
           const groupIndex = Math.floor(plugIndex / 5);
           if (!acc[groupIndex]) {
