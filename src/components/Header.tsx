@@ -1,186 +1,117 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import logoProkar from "@/assets/logo-prokar-new.png";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import logoProkar from "@/assets/logo-prokar-red.png";
+
+const pageLinks = [
+  { to: "/catalogo-sets", label: "Sets por motor" },
+  { to: "/plugs-individuales", label: "Tapones individuales" },
+];
+
+const sectionLinks = [
+  { id: "products", label: "Productos" },
+  { id: "order-form", label: "Cotizar" },
+];
+
+const linkBase =
+  "relative py-1 text-sm font-medium tracking-wide text-graphite-ink transition-colors hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-brass-light after:transition-transform hover:after:scale-x-100";
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const isHome = location.pathname === "/";
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => setIsMenuOpen(false), [location.pathname]);
+
   const scrollToSection = (id: string) => {
-    if (isHome) {
-      document.getElementById(id)?.scrollIntoView({
-        behavior: "smooth",
-      });
+    if (location.pathname === "/") {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     } else {
       navigate("/", { state: { scrollTo: id } });
     }
     setIsMenuOpen(false);
   };
-  const handleNavigation = (path: string) => {
-    setIsMenuOpen(false);
-  };
-  return (
-    <header className="fixed top-0 left-0 right-0 z-40 bg-foreground border-b border-primary/20">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-24 md:h-28">
-          {/* Logo */}
-          <div className="flex items-center">
-            <Link to="/" className="flex items-center">
-              <img src={logoProkar} alt="PROKAR Logo" className="h-20 md:h-24 w-auto" />
-            </Link>
-          </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {isHome ? (
-              <>
-                <button
-                  onClick={() => scrollToSection("products")}
-                  className="text-background hover:text-primary transition-colors font-medium"
-                >
-                  Productos
-                </button>
-                <Link to="/catalogo-sets" className="text-background hover:text-primary transition-colors font-medium">
-                  Catálogo Sets
-                </Link>
-                <Link
-                  to="/plugs-individuales"
-                  className="text-background hover:text-primary transition-colors font-medium"
-                >
-                  Sellos Para Motor
-                </Link>
-                <button
-                  onClick={() => scrollToSection("order-form")}
-                  className="text-background hover:text-primary transition-colors font-medium"
-                >
-                  Pedidos
-                </button>
-              </>
-            ) : (
-              <>
-                <Link to="/" className="text-background hover:text-primary transition-colors font-medium">
-                  Inicio
-                </Link>
-                <Link to="/catalogo-sets" className="text-background hover:text-primary transition-colors font-medium">
-                  Catálogo Sets
-                </Link>
-                <Link
-                  to="/plugs-individuales"
-                  className="text-background hover:text-primary transition-colors font-medium"
-                >
-                  Sellos Para Motor
-                </Link>
-                <Link to="/#contact" className="text-background hover:text-primary transition-colors font-medium">
-                  Contacto
-                </Link>
-              </>
-            )}
-            <Button
-              variant="racing"
-              size="sm"
-              onClick={() => scrollToSection("contact")}
-            >
-              CONTACTO
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
+        scrolled || isMenuOpen ? "border-b border-graphite-rule bg-graphite" : "border-b border-transparent bg-graphite"
+      }`}
+    >
+      <div className="container mx-auto px-6">
+        <div className="flex h-20 items-center justify-between">
+          <Link to="/" className="flex items-center" aria-label="PROKAR – inicio">
+            <img src={logoProkar} alt="PROKAR" width={600} height={348} className="h-11 w-auto md:h-12" />
+          </Link>
+
+          {/* Escritorio */}
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Principal">
+            <button onClick={() => scrollToSection(sectionLinks[0].id)} className={linkBase}>
+              {sectionLinks[0].label}
+            </button>
+            {pageLinks.map((l) => (
+              <NavLink
+                key={l.to}
+                to={l.to}
+                className={({ isActive }) => `${linkBase} ${isActive ? "text-white after:scale-x-100" : ""}`}
+              >
+                {l.label}
+              </NavLink>
+            ))}
+            <button onClick={() => scrollToSection("contact")} className={linkBase}>
+              Contacto
+            </button>
+            <Button variant="primary" size="sm" className="h-10 px-5" onClick={() => scrollToSection("order-form")}>
+              Solicitar cotización
             </Button>
           </nav>
 
-          {/* Mobile Menu Button */}
-          <button className="md:hidden text-background" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          <button
+            className="text-white md:hidden"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={isMenuOpen}
+          >
+            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Móvil */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 space-y-4 border-t border-primary/20">
-            {isHome ? (
-              <>
-                <button
-                  onClick={() => scrollToSection("products")}
-                  className="block w-full text-left text-background hover:text-primary transition-colors font-medium py-2"
-                >
-                  Productos
-                </button>
-                <Link
-                  to="/catalogo-sets"
-                  onClick={() => handleNavigation("/catalogo-sets")}
-                  className="block w-full text-left text-background hover:text-primary transition-colors font-medium py-2"
-                >
-                  Catálogo Sets
-                </Link>
-                <Link
-                  to="/plugs-individuales"
-                  onClick={() => handleNavigation("/plugs-individuales")}
-                  className="block w-full text-left text-background hover:text-primary transition-colors font-medium py-2"
-                >
-                  Plugs Individuales
-                </Link>
-                <button
-                  onClick={() => scrollToSection("order-form")}
-                  className="block w-full text-left text-background hover:text-primary transition-colors font-medium py-2"
-                >
-                  Pedidos
-                </button>
-                <button
-                  onClick={() => scrollToSection("contact")}
-                  className="block w-full text-left text-background hover:text-primary transition-colors font-medium py-2"
-                >
-                  Contacto
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/"
-                  onClick={() => handleNavigation("/")}
-                  className="block w-full text-left text-background hover:text-primary transition-colors font-medium py-2"
-                >
-                  Inicio
-                </Link>
-                <Link
-                  to="/catalogo-sets"
-                  onClick={() => handleNavigation("/catalogo-sets")}
-                  className="block w-full text-left text-background hover:text-primary transition-colors font-medium py-2"
-                >
-                  Catálogo Sets
-                </Link>
-                <Link
-                  to="/plugs-individuales"
-                  onClick={() => handleNavigation("/plugs-individuales")}
-                  className="block w-full text-left text-background hover:text-primary transition-colors font-medium py-2"
-                >
-                  Plugs Individuales
-                </Link>
-                <Link
-                  to="/#order-form"
-                  onClick={() => handleNavigation("/#order-form")}
-                  className="block w-full text-left text-background hover:text-primary transition-colors font-medium py-2"
-                >
-                  Pedidos
-                </Link>
-                <Link
-                  to="/#contact"
-                  onClick={() => handleNavigation("/#contact")}
-                  className="block w-full text-left text-background hover:text-primary transition-colors font-medium py-2"
-                >
-                  Contacto
-                </Link>
-              </>
+          <nav className="space-y-1 border-t border-graphite-rule pb-6 pt-4 md:hidden" aria-label="Principal móvil">
+            {location.pathname !== "/" && (
+              <Link to="/" className="block py-3 font-display text-lg text-graphite-ink">
+                Inicio
+              </Link>
             )}
-            <Button
-              variant="racing"
-              size="sm"
-              className="w-full"
-              onClick={() => scrollToSection("contact")}
-            >
-              CONTACTO
+            <button onClick={() => scrollToSection("products")} className="block w-full py-3 text-left font-display text-lg text-graphite-ink">
+              Productos
+            </button>
+            {pageLinks.map((l) => (
+              <Link key={l.to} to={l.to} className="block py-3 font-display text-lg text-graphite-ink">
+                {l.label}
+              </Link>
+            ))}
+            <button onClick={() => scrollToSection("contact")} className="block w-full py-3 text-left font-display text-lg text-graphite-ink">
+              Contacto
+            </button>
+            <Button variant="primary" className="mt-3 h-12 w-full" onClick={() => scrollToSection("order-form")}>
+              Solicitar cotización
             </Button>
-          </div>
+          </nav>
         )}
       </div>
     </header>
   );
 };
+
 export default Header;

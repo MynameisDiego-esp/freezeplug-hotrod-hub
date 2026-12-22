@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { Mail, MessageSquare } from "lucide-react";
+import { Mail } from "lucide-react";
 import { toast } from "sonner";
 import { mailtoUrl } from "@/config/site";
 
@@ -32,19 +32,17 @@ const ContactForm = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="contact" className="py-24 md:py-32 bg-secondary/60">
+      <div className="container mx-auto px-6">
         <div className="max-w-2xl mx-auto">
-          <Card className="border-2">
+          <Card className="border-border shadow-card">
             <CardHeader className="text-center">
-              <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <MessageSquare className="w-6 h-6 text-primary" />
-              </div>
-              <CardTitle className="text-3xl font-black">
-                Solicitar <span className="text-primary">Información</span>
+              <p className="eyebrow">Contacto</p>
+              <CardTitle className="section-title mt-3">
+                ¿Tienes una <span className="brass-text">duda técnica?</span>
               </CardTitle>
               <CardDescription className="text-base">
-                ¿Tienes preguntas? Contacta a nuestro equipo
+                Escríbenos y te ayudamos a encontrar la medida o el set correcto.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -95,7 +93,7 @@ const ContactForm = () => {
                   />
                 </div>
 
-                <Button type="submit" variant="racing" size="lg" className="w-full">
+                <Button type="submit" variant="dark" size="lg" className="w-full">
                   <Mail className="mr-2" />
                   Enviar Mensaje
                 </Button>

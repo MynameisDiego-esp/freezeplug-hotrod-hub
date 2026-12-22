@@ -27,13 +27,13 @@ export const PlugCard = ({
   onRemove
 }: PlugCardProps) => {
   return (
-    <Card className="border-2 hover:border-accent/50 transition-colors shadow-none">
+    <Card className="border hover:border-primary/40 transition-colors shadow-none">
       <CardContent className="p-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex-1 flex flex-wrap gap-x-6 gap-y-3 text-sm">
             <div>
               <p className="text-muted-foreground text-xs">Número de Parte</p>
-              <p className="font-bold text-golden-yellow">{plug.NumeroParte}</p>
+              <p className="font-mono font-medium text-primary">{plug.NumeroParte}</p>
             </div>
             <div>
               <p className="text-muted-foreground text-xs">Diámetro</p>
@@ -56,7 +56,7 @@ export const PlugCard = ({
           <div className="flex items-center gap-3 md:w-64">
             {!items.some(item => item.id === plug.NumeroParte) ? (
               <Button
-                variant="racing"
+                variant="dark"
                 className="w-full"
                 onClick={(e) => {
                   e.stopPropagation();

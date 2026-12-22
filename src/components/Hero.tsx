@@ -1,172 +1,122 @@
-import { Button } from "@/components/ui/button";
-import { ArrowDown, ChevronLeft, ChevronRight } from "lucide-react";
-import { useState, useEffect } from "react";
-import engineblock from "@/assets/engine-2.jpg";
-import freezePlugsHero from "@/assets/inicio1.jpg";
-import freezePlugsCollection from "@/assets/inicio2.jpg";
-import heroEngine from "@/assets/hero-engine.jpg";
-import componentHero from "@/assets/component-hero-new.jpg";
+import { Link } from "react-router-dom";
+import plugsPhoto from "@/assets/inicio2.jpg";
+import { plugsData } from "@/data/plugsData";
+
+/*
+  Encabezado de página (PageHeader del design system PROKAR):
+  tema Grafito, titular display-xl, dos acciones, el tapón con su cota
+  de diámetro (DimensionCallout) y una franja de datos verificables.
+  Nada se mueve solo.
+*/
+
+// Rango real de diámetros métricos del catálogo, para la cota.
+const metricSizes = plugsData
+  .flatMap((c) => c.items)
+  .map((i) => /^([\d.]+)\s*MM$/i.exec(i.Tamaño_de_Sello.trim()))
+  .filter((m): m is RegExpExecArray => m !== null)
+  .map((m) => parseFloat(m[1]));
+const sizeRange = metricSizes.length
+  ? `Ø ${Math.min(...metricSizes)} – ${Math.max(...metricSizes)} MM`
+  : "";
+
+const specs = [
+  { label: "Materiales", value: "Bronce · Acero · Inoxidable" },
+  { label: "Medidas", value: "Métricas y estándar" },
+  { label: "Referencia cruzada", value: "US Tool · Pioneer" },
+];
+
+const label = "font-mono text-xs font-medium uppercase tracking-[0.14em]";
+const focus =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-light";
+
 const Hero = () => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const backgroundImages = [heroEngine, freezePlugsHero, freezePlugsCollection, engineblock];
+  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
-  // Cambiar automáticamente cada 7 segundos
-  useEffect(() => {
-    const interval = setInterval(() => {
-      nextImage();
-    }, 7000);
-    return () => clearInterval(interval);
-  }, []);
-  const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % backgroundImages.length);
-  };
-  const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + backgroundImages.length) % backgroundImages.length);
-  };
-  const scrollToProducts = () => {
-    document.getElementById("products")?.scrollIntoView({
-      behavior: "smooth",
-    });
-  };
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Carrusel de fondo tipo slide */}
-      <div
-        className="absolute inset-0 flex transition-transform duration-[2000ms] ease-in-out"
-        style={{
-          transform: `translateX(-${currentImageIndex * 100}%)`,
-          width: `${backgroundImages.length * 27}%`,
-        }}
-      >
-        {backgroundImages.map((image, index) => (
-          <div
-            key={index}
-            className="w-full h-full flex-shrink-0 relative"
-            style={{
-              backgroundImage: `url(${image})`,
-              backgroundSize: "100%",
-              backgroundPosition: "center",
-            }}
-          />
-        ))}
-      </div>
+    <section className="bg-graphite text-graphite-ink">
+      <div className="container mx-auto px-6 pb-8 pt-24 md:px-8 md:pb-10 md:pt-28">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-6">
+            <p className={`${label} text-brass-light`}>PROKAR® · Sellos para monoblock</p>
 
-      {/* Botones de navegación manual */}
-      <button
-        onClick={prevImage}
-        className="absolute left-4 md:left-8 top-1/2 transform -translate-y-1/2 z-30 bg-background/70 hover:bg-background/90 text-foreground p-2 rounded-full transition backdrop-blur-sm"
-        aria-label="Imagen anterior"
-      >
-        <ChevronLeft className="w-6 h-6" />
-      </button>
-      <button
-        onClick={nextImage}
-        className="absolute right-4 md:right-8 top-1/2 transform -translate-y-1/2 z-30 bg-background/70 hover:bg-background/90 text-foreground p-2 rounded-full transition backdrop-blur-sm"
-        aria-label="Siguiente imagen"
-      >
-        <ChevronRight className="w-6 h-6" />
-      </button>
+            <h1
+              className="mt-6 font-display text-[3.25rem] font-bold uppercase leading-[0.92] sm:text-7xl lg:text-[5.5rem]"
+              style={{ fontStretch: "125%", letterSpacing: "-0.01em" }}
+            >
+              Sello{" "}
+              <br />
+              exacto.
+            </h1>
 
-      {/* Contenido principal */}
-      <div className="relative z-20 container mx-auto px-4 md:px-6 py-12">
-        <div className="max-w-3xl ml-0 mr-auto bg-black/95 backdrop-blur-lg rounded-xl shadow-2xl overflow-hidden border border-white/10">
-          <div className="grid md:grid-cols-5 min-h-[300px] md:min-h-[360px]">
-            {/* Columna izquierda - Texto */}
-            <div className="md:col-span-2 flex flex-col justify-center p-4 md:p-5 text-center md:text-left border-r border-white/10">
-              <div className="inline-block mb-2.5 animate-fade-in">
-                <span className="text-primary text-s font-bold uppercase tracking-widest px-3.5 py-1 bg-primary/10 border-2 border-primary rounded-full">
-                  Ingeniería PROKAR
+            <p className="mt-6 max-w-[44ch] text-lg leading-7 text-graphite-muted">
+              Tapones de congelación de bronce, acero e inoxidable para reconstructoras, refaccionarias y talleres.
+              Medidas métricas y estándar.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => scrollTo("order-form")}
+                className={`inline-flex h-[52px] items-center rounded-[2px] bg-prokar px-8 text-base font-medium text-white transition-colors duration-150 hover:bg-prokar-hover ${focus}`}
+              >
+                Solicitar cotización
+              </button>
+              <Link
+                to="/plugs-individuales"
+                className={`inline-flex h-[52px] items-center gap-3 rounded-[2px] border border-graphite-muted/60 px-8 text-base font-medium text-graphite-ink transition-colors duration-150 hover:border-graphite-ink ${focus}`}
+              >
+                Ver catálogo{" "}
+                <span className="font-mono font-normal" aria-hidden="true">
+                  →
                 </span>
-              </div>
-
-              <h1 className="text-2xl md:text-3xl lg:text-5xl font-black mb-2.5 text-white leading-tight animate-fade-in-up">
-                Sellos para
-                <br />
-                <span className="text-primary">Monoblock</span>
-              </h1>
-
-              <p
-                className="text-base md:text-lg lg:text-xl mb-4 text-gray-300 leading-relaxed animate-fade-in-up"
-                style={{
-                  animationDelay: "0.2s",
-                }}
-              >
-                ESPECIALISTAS EN SELLOS PARA MOTOR
-                <br />
-                CON CALIDAD INTERNACIONAL
-                <br />
-                DESDE 1967
-              </p>
-
-              <div
-                className="flex justify-center md:justify-start animate-fade-in-up"
-                style={{
-                  animationDelay: "0.4s",
-                }}
-              >
-                <Button
-                  variant="racing"
-                  size="lg"
-                  onClick={scrollToProducts}
-                  className="group text-lg px-8 py-6 h-auto animate-flash"
-                >
-                  Ver Productos
-                  <ArrowDown className="ml-2 w-5 h-5 group-hover:translate-y-1 transition-transform" />
-                </Button>
-              </div>
-            </div>
-
-            {/* Columna derecha - Imagen */}
-            <div className="md:col-span-3 relative h-full min-h-[240px] md:min-h-[300px] bg-gradient-to-br from-black via-gray-900 to-black flex items-center justify-center p-3 md:p-4">
-              <div className="relative w-full h-full flex items-center justify-center">
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent opacity-50"></div>
-                <img
-                  src={componentHero}
-                  alt="Componente esencial para motores reconstruidos"
-                  className="relative w-full h-full object-contain drop-shadow-2xl"
-                  style={{ filter: "contrast(1.2) brightness(1.1)" }}
-                />
-              </div>
+              </Link>
             </div>
           </div>
+
+          {/* Firma de la marca: el tapón con su cota de diámetro */}
+          <figure className="relative mx-auto aspect-square w-full max-w-[360px] sm:max-w-[480px] lg:col-span-6 lg:mr-0 lg:max-w-[600px]">
+            <div className="absolute inset-[7%] overflow-hidden rounded-full bg-graphite-2">
+              <img
+                src={plugsPhoto}
+                alt="Tapones de congelación de latón con grabado PROKAR"
+                width={1600}
+                height={1200}
+                loading="eager"
+                className="h-full w-full scale-[1.6] object-cover [object-position:45%_62%] [transform-origin:45%_62%]"
+              />
+            </div>
+            <svg
+              className="absolute inset-0 h-full w-full overflow-visible text-brass-light"
+              viewBox="0 0 100 100"
+              aria-hidden="true"
+            >
+              <g stroke="currentColor" strokeWidth="1" fill="none">
+                <line x1="7" y1="0" x2="7" y2="50" strokeDasharray="1.2 1.2" vectorEffect="non-scaling-stroke" />
+                <line x1="93" y1="0" x2="93" y2="50" strokeDasharray="1.2 1.2" vectorEffect="non-scaling-stroke" />
+                <line x1="7" y1="2.5" x2="93" y2="2.5" vectorEffect="non-scaling-stroke" />
+              </g>
+              <path d="M7 2.5 L10.5 1.1 L10.5 3.9 Z" fill="currentColor" />
+              <path d="M93 2.5 L89.5 1.1 L89.5 3.9 Z" fill="currentColor" />
+            </svg>
+            {sizeRange && (
+              <figcaption className="absolute left-1/2 top-[2.5%] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-graphite px-2 py-1 font-mono text-sm text-brass-light">
+                {sizeRange}
+              </figcaption>
+            )}
+          </figure>
         </div>
-      </div>
 
-      {/* Indicadores del carrusel */}
-      <div className="absolute bottom-24 right-8 z-30 flex flex-col space-y-3">
-        {backgroundImages.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentImageIndex(index)}
-            className={`w-3 h-3 rounded-full transition-all border-2 ${index === currentImageIndex ? "bg-primary border-primary scale-125" : "bg-transparent border-background/50 hover:border-background"}`}
-            aria-label={`Ir a imagen ${index + 1}`}
-          />
-        ))}
+        <dl className="mt-10 grid border-t border-graphite-rule sm:grid-cols-3">
+          {specs.map((s, i) => (
+            <div key={s.label} className={`border-b border-graphite-rule py-3 ${i > 0 ? "sm:border-l sm:pl-4" : ""}`}>
+              <dt className={`${label} text-[11px] text-graphite-muted`}>{s.label}</dt>
+              <dd className="mt-1 font-mono text-[15px] leading-[22px] text-graphite-ink">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-
-      {/* Indicador de scroll */}
-      <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-30 bg-background/70 backdrop-blur-sm rounded-full p-3">
-        <ArrowDown className="w-6 h-6 text-primary" />
-      </div>
-
-      <style>{`
-        @keyframes fade-in {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        @keyframes fade-in-up {
-          from { opacity: 0; transform: translateY(30px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes flash {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.5; }
-        }
-        .animate-fade-in { animation: fade-in 0.8s ease-out forwards; }
-        .animate-fade-in-up { animation: fade-in-up 0.8s ease-out forwards; opacity: 0; }
-        .animate-flash { animation: flash 1.5s ease-in-out infinite; }
-      `}</style>
     </section>
   );
 };
+
 export default Hero;

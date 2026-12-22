@@ -15,7 +15,11 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        racing: "bg-accent text-accent-foreground hover:bg-accent/90 font-bold uppercase tracking-wider shadow-lg hover:shadow-xl transition-all",
+        // Design system PROKAR: primary = rojo (solo la acción de cotizar), racing = latón, dark = tinta.
+        primary: "bg-prokar text-white hover:bg-prokar-hover",
+        racing: "bg-brass text-graphite hover:bg-brass-light",
+        dark: "bg-graphite text-graphite-ink hover:bg-graphite-2",
+        ghostLight: "border border-graphite-muted/60 text-graphite-ink hover:border-graphite-ink",
       },
       size: {
         default: "h-10 px-4 py-2",

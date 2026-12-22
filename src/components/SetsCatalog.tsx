@@ -6,6 +6,7 @@ import { Plus, Minus, ShoppingCart } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
 import freezePlugSetsImage from "@/assets/sellos1.jpg";
+import { PageHero } from "@/components/brand/PageHero";
 
 interface SetItem {
   numeroParte: string;
@@ -391,60 +392,63 @@ const SetsCatalog = () => {
   };
 
   return (
-    <section id="catalogo-sets" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
-        {/* Header con imagen y descripción */}
-        <div className="max-w-4xl mx-auto mb-16">
-          <div className="text-center mb-8">
-            <h2 className="text-4xl md:text-5xl font-black mb-4">
-              Catálogo de <span className="text-primary">Sets de Sellos</span>
-            </h2>
-          </div>
-          
-          <div className="rounded-lg overflow-hidden shadow-lg mb-8">
-            <img 
-              src={freezePlugSetsImage} 
-              alt="Sets de tapones de congelación" 
-              className="w-full h-auto"
-            />
-          </div>
+    <>
+    <PageHero
+      eyebrow="Catálogo · Sets por motor"
+      title={<>Sets de tapones <span className="brass-text">por marca de motor</span></>}
+      description="Kits completos por marca, año, cilindros y aplicación, con referencia cruzada a US Tool y Pioneer. Encuentra el set exacto para tu reconstrucción."
+      image={freezePlugSetsImage}
+      imageAlt="Sets de tapones de congelación"
+    >
+      <dl className="mt-10 flex gap-10 border-t border-graphite-rule pt-6">
+        <div>
+          <dt className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-graphite-muted">Sets</dt>
+          <dd className="mt-1 font-display text-3xl font-semibold">{catalogData.reduce((n, b) => n + b.items.length, 0)}</dd>
+        </div>
+        <div>
+          <dt className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-graphite-muted">Marcas</dt>
+          <dd className="mt-1 font-display text-3xl font-semibold">{catalogData.length}</dd>
+        </div>
+      </dl>
+    </PageHero>
 
-          <div className="bg-card rounded-lg p-6 shadow-md">
-            <h3 className="text-2xl font-bold mb-4">Acerca de Nuestros Sets</h3>
-            <p className="text-muted-foreground leading-relaxed mb-4">
-              Ofrecemos una amplia gama de sets completos de tapones de congelación (freeze plugs) 
-              para las marcas y modelos de motores más populares. Cada set está cuidadosamente 
-              seleccionado para incluir todas las piezas necesarias para su aplicación específica.
+    <section id="catalogo-sets" className="py-20 md:py-24 bg-background">
+      <div className="container mx-auto px-6">
+        <div className="mx-auto mb-14 grid max-w-6xl gap-8 md:grid-cols-2">
+          <h2 className="section-title">
+            Todo lo que el bloque necesita, <span className="brass-text">en un solo set.</span>
+          </h2>
+          <div className="space-y-4 text-muted-foreground leading-relaxed">
+            <p>
+              Cada set incluye las piezas necesarias para su aplicación específica, seleccionadas para las marcas y
+              modelos de motor más populares.
             </p>
-            <p className="text-muted-foreground leading-relaxed">
-              Nuestros sets son compatibles con las referencias de US Tool y Pioneer, garantizando 
-              calidad y precisión en cada instalación. Todos los productos están fabricados con 
-              materiales de primera calidad: acero, latón y aluminio según la aplicación.
+            <p>
+              Compatibles con las referencias de US Tool y Pioneer. Fabricados en acero, latón y aluminio según la
+              aplicación.
             </p>
           </div>
         </div>
 
         {/* Listados por marca */}
         <div className="max-w-6xl mx-auto">
-          <h3 className="text-3xl font-bold mb-8 text-center">
-            Listados por <span className="text-accent">Marca de Auto</span>
-          </h3>
+          <h3 className="eyebrow mb-6">Listados por marca de auto</h3>
           
           <Accordion type="single" collapsible className="space-y-4">
             {catalogData.map((brand) => (
               <AccordionItem 
                 key={brand.marca} 
                 value={brand.marca}
-                className="bg-card rounded-lg shadow-md border-2 border-border overflow-hidden"
+                className="bg-card rounded-md border border-border shadow-card overflow-hidden"
               >
-                <AccordionTrigger className="px-6 py-4 hover:bg-muted/50 text-xl font-bold">
+                <AccordionTrigger className="px-6 py-5 hover:bg-secondary/60 hover:no-underline font-display text-xl font-semibold tracking-tight">
                   {brand.marca}
                 </AccordionTrigger>
                 <AccordionContent forceMount className="px-6 pb-6">
                   <div className="overflow-x-auto">
                     <Table>
                       <TableHeader>
-                        <TableRow className="bg-muted/50">
+                        <TableRow className="bg-secondary/70 [&>th]:font-mono [&>th]:text-[0.68rem] [&>th]:uppercase [&>th]:tracking-[0.15em]">
                           <TableHead className="font-bold">Número de Parte</TableHead>
                           <TableHead className="font-bold">Año</TableHead>
                           <TableHead className="font-bold">Cilindros</TableHead>
@@ -461,7 +465,7 @@ const SetsCatalog = () => {
                           const quantity = getItemQuantity(item.numeroParte);
                           return (
                             <TableRow key={index} className="hover:bg-muted/30">
-                              <TableCell className="font-medium">{item.numeroParte}</TableCell>
+                              <TableCell className="font-mono font-medium text-primary">{item.numeroParte}</TableCell>
                               <TableCell>{item.ano}</TableCell>
                               <TableCell>{item.cilindros}</TableCell>
                               <TableCell>{item.aplicacion}</TableCell>
@@ -474,7 +478,7 @@ const SetsCatalog = () => {
                                   {quantity === 0 ? (
                                     <Button
                                       size="sm"
-                                      variant="racing"
+                                      variant="dark"
                                       onClick={() => handleAddToCart(item, brand.marca)}
                                     >
                                       <ShoppingCart className="w-4 h-4 mr-1" />
@@ -522,6 +526,7 @@ const SetsCatalog = () => {
         </div>
       </div>
     </section>
+    </>
   );
 };
 

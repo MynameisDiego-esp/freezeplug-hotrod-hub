@@ -13,7 +13,32 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['"IBM Plex Sans"', "system-ui", "sans-serif"],
+        display: ['"Archivo Variable"', "Archivo", "system-ui", "sans-serif"],
+        mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
+      },
+      // Pesos más finos = tono más sofisticado (los componentes usan font-black/extrabold)
+      fontWeight: {
+        black: "700",
+        extrabold: "650",
+      },
       colors: {
+        graphite: {
+          DEFAULT: "hsl(var(--graphite))",
+          2: "hsl(var(--graphite-2))",
+          ink: "hsl(var(--graphite-ink))",
+          muted: "hsl(var(--graphite-muted))",
+          rule: "hsl(var(--graphite-rule))",
+        },
+        brass: {
+          light: "hsl(var(--brass-light))",
+          DEFAULT: "hsl(var(--brass))",
+          dark: "hsl(var(--brass-dark))",
+        },
+        ivory: "hsl(var(--ivory))",
+        prokar: { DEFAULT: "hsl(var(--accent))", hover: "hsl(var(--prokar-red-hover))" },
+        status: { okDark: "hsl(var(--status-ok-dark))", errorDark: "hsl(var(--status-error-dark))" },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -69,7 +94,18 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      boxShadow: {
+        card: "var(--shadow-card)",
+      },
       keyframes: {
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(16px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "slow-spin": {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
         "accordion-down": {
           from: {
             height: "0",
@@ -90,6 +126,8 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-up": "fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both",
+        "slow-spin": "slow-spin 90s linear infinite",
       },
     },
   },

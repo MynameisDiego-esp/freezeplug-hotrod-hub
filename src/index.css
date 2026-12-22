@@ -1,108 +1,93 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/400-italic.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/*
+  Sistema visual PROKAR — valores del design system (tokens.json), en HSL.
+  Temas: Papel (por defecto) y Grafito (secciones oscuras).
+  Latón = material (rellenos); rojo PROKAR = señal (logo y acción de cotizar).
 */
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 0 0% 2%;
+    --background: 44 31% 93%; /* surface */
+    --foreground: 225 8% 10%; /* ink */
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 2%;
+    --card-foreground: 225 8% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 2%;
+    --popover-foreground: 225 8% 10%;
 
-    --primary: 54 100% 50%;
-    --primary-foreground: 0 0% 2%;
+    /* Latón */
+    --primary: 41 49% 28%; /* brass-text */
+    --primary-foreground: 40 33% 98%;
 
-    --secondary: 47 100% 55%;
-    --secondary-foreground: 0 0% 2%;
+    /* Champán */
+    --secondary: 42 26% 87%; /* surface-sunken */
+    --secondary-foreground: 225 8% 10%;
 
-    --muted: 0 0% 90%;
-    --muted-foreground: 0 0% 40%;
+    --muted: 42 26% 87%;
+    --muted-foreground: 53 5% 33%; /* ink-muted */
 
-    --accent: 0 100% 47%;
-    --accent-foreground: 0 0% 98%;
+    /* Rojo PROKAR */
+    --accent: 358 70% 49%; /* prokar-red */
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 100% 27%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 358 71% 42%; /* red-text */
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 85%;
-    --input: 0 0% 90%;
-    --ring: 54 100% 50%;
+    --border: 41 21% 79%; /* rule */
+    --input: 41 8% 51%; /* rule-strong */
+    --ring: 40 35% 40%; /* focus = brass-600 */
 
-    --radius: 0.5rem;
-    
-    /* Custom design tokens */
-    --racing-yellow: 54 100% 50%;
-    --golden-yellow: 45 100% 35%;
-    --dark-yellow: 48 100% 40%;
-    --racing-red: 0 100% 47%;
-    --dark-red: 0 100% 27%;
-    --racing-black: 0 0% 2%;
-    
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(var(--racing-yellow)), hsl(var(--golden-yellow)));
-    --gradient-accent: linear-gradient(135deg, hsl(var(--racing-red)), hsl(var(--dark-red)));
-    --gradient-dark: linear-gradient(180deg, hsl(var(--racing-black)), hsl(var(--dark-red)));
-    
-    /* Shadows */
-    --shadow-glow: 0 0 40px hsl(var(--racing-yellow) / 0.3);
-    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.2);
-    
-    /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius: 2px; /* radius-control */
+
+    /* Tokens de marca */
+    --graphite: 220 7% 8%; /* grafito surface */
+    --graphite-2: 216 8% 12%; /* grafito surface-raised */
+    --graphite-ink: 42 29% 91%; /* grafito ink */
+    --graphite-muted: 41 8% 62%; /* grafito ink-muted */
+    --graphite-rule: 220 6% 18%; /* grafito rule */
+    --brass-light: 40 45% 71%; /* brass-300 */
+    --brass: 42 39% 53%; /* brass-500 */
+    --brass-dark: 40 35% 40%; /* brass-600 */
+    --prokar-red-hover: 358 71% 42%;
+    /* Estados sobre Grafito (ok-text / red-text del tema grafito) */
+    --status-ok-dark: 204 54% 68%;
+    --status-error-dark: 359 82% 67%;
+    --ivory: 44 31% 93%;
+
+    /* Compatibilidad con clases anteriores */
+    --racing-yellow: var(--brass);
+    --golden-yellow: var(--brass-dark);
+    --dark-yellow: var(--brass-dark);
+    --racing-red: var(--accent);
+    --dark-red: 357 70% 30%;
+    --racing-black: var(--graphite);
+
+    --gradient-brass: linear-gradient(135deg, hsl(var(--brass-light)) 0%, hsl(var(--brass)) 45%, hsl(var(--brass-dark)) 100%);
+    /* Sin sombras en fichas: la profundidad la da surface-raised + rule */
+    --shadow-card: 0 0 0 0 transparent;
+    --shadow-float: 0 12px 32px -16px hsl(225 8% 10% / 0.35);
+    --brass-ink: var(--primary);
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 0 0% 2%;
-    --foreground: 0 0% 98%;
-
-    --card: 0 0% 5%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 54 100% 50%;
-    --primary-foreground: 0 0% 2%;
-
-    --secondary: 47 100% 55%;
-    --secondary-foreground: 0 0% 2%;
-
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
-
-    --accent: 0 100% 47%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 100% 27%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 20%;
-    --input: 0 0% 15%;
-    --ring: 54 100% 50%;
   }
 }
 
@@ -111,12 +96,67 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background: hsl(var(--brass) / 0.3);
+  }
+}
+
+@layer components {
+  /* Etiqueta técnica pequeña sobre los títulos */
+  .eyebrow {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary;
+  }
+
+  /* Texto con brillo de latón */
+  /* Acento en latón: brass-text sobre Papel, brass-300 sobre Grafito. Sin degradados. */
+  .brass-text {
+    color: hsl(var(--brass-ink));
+  }
+
+  .brass-fill {
+    background: hsl(var(--brass));
+  }
+
+  /* Línea fina dorada */
+  .brass-rule {
+    @apply h-px w-16 brass-fill;
+  }
+
+  .section-title {
+    @apply text-4xl md:text-5xl font-semibold leading-[1.05] text-balance;
+  }
+
+  /* Tema Grafito */
+  .surface-dark {
+    --brass-ink: var(--brass-light);
+    background: hsl(var(--graphite));
+    color: hsl(var(--graphite-ink));
   }
 }
 
 /* Que el encabezado fijo no tape la sección al saltar a ella (#contact, #order-form...) */
 section[id] {
-  scroll-margin-top: 7rem;
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Search, ShoppingCart, Plus, Minus } from "lucide-react";
@@ -120,73 +119,72 @@ const Products = () => {
   };
 
   return (
-    <section id="products" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-black mb-4">
-            Nuestros <span className="text-primary">Productos</span>
-          </h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Tapones de congelación premium diseñados para rendimiento y confiabilidad
-          </p>
-        </div>
+    <section id="products" className="py-24 md:py-32 bg-background">
+      <div className="container mx-auto px-6">
+        <div className="mb-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Estuches surtidos</p>
+            <h2 className="section-title mt-4">
+              Todo el surtido, <span className="brass-text">listo para el taller.</span>
+            </h2>
+            <p className="mt-5 text-lg text-muted-foreground">
+              Estuches y carros organizados por marca para reconstructoras y refaccionarias.
+            </p>
+          </div>
 
-        {/* Search */}
-        <div className="max-w-md mx-auto mb-12">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground" />
+          <div className="relative w-full md:max-w-xs">
+            <Search className="absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="text"
-              placeholder="Buscar productos..."
+              placeholder="Buscar estuche o material"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 h-12 text-base"
+              aria-label="Buscar productos"
+              className="h-11 rounded-none border-0 border-b border-foreground/20 bg-transparent pl-7 text-base focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:border-primary"
             />
           </div>
         </div>
 
         {/* Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {filteredProducts.map((product) => {
             const quantity = getItemQuantity(product.id);
             return (
-              <Card key={product.id} className="hover:shadow-lg transition-all duration-300 hover:-translate-y-1 overflow-hidden group">
-                {/* Product Image */}
-                <div className="relative h-48 overflow-hidden bg-muted">
-                  <img 
-                    src={product.image} 
+              <article key={product.id} className="group flex flex-col">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-muted">
+                  <img
+                    src={product.image}
                     alt={product.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="absolute top-3 right-3 bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-bold">
+                  <span className="absolute left-4 top-4 rounded-full bg-graphite/85 px-3 py-1 font-mono text-[0.68rem] tracking-[0.15em] text-brass-light backdrop-blur">
                     {product.id}
-                  </div>
+                  </span>
                 </div>
 
-                <CardHeader>
-                  <CardTitle className="text-xl">{product.name}</CardTitle>
-                  <CardDescription>{product.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2 mb-4">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Tamaño:</span>
-                      <span className="font-medium">{product.size}</span>
+                <div className="flex flex-1 flex-col pt-6">
+                  <h3 className="text-xl font-semibold">{product.name}</h3>
+                  <p className="mt-2 text-muted-foreground">{product.description}</p>
+                  <dl className="mt-5 grid grid-cols-2 border-y border-border py-3 text-sm">
+                    <div>
+                      <dt className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground">Medida</dt>
+                      <dd className="mt-0.5 font-medium">{product.size}</dd>
                     </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Material:</span>
-                      <span className="font-medium">{product.material}</span>
+                    <div>
+                      <dt className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground">Material</dt>
+                      <dd className="mt-0.5 font-medium">{product.material}</dd>
                     </div>
-                  </div>
+                  </dl>
+                  <div className="mt-5">
                   {quantity === 0 ? (
-                    <Button 
-                      variant="racing" 
-                      className="w-full"
+                    <Button
+                      variant="dark"
+                      className="h-11 w-full"
                       onClick={() => handleAddToCart(product)}
                     >
-                      <ShoppingCart className="mr-2" />
-                      Agregar al Carrito
+                      <ShoppingCart />
+                      Agregar a cotización
                     </Button>
                   ) : (
                     <div className="flex items-center justify-center gap-2 bg-muted rounded-md p-2">
@@ -213,8 +211,9 @@ const Products = () => {
                       </Button>
                     </div>
                   )}
-                </CardContent>
-              </Card>
+                  </div>
+                </div>
+              </article>
             );
           })}
         </div>

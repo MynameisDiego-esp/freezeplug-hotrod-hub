@@ -94,20 +94,22 @@ Detalles: ${formData.notes}`;
   };
 
   return (
-    <section id="order-form" className="py-20 bg-muted/30">
-      <div className="container mx-auto px-4">
+    <section id="order-form" className="py-24 md:py-32 bg-background">
+      <div className="container mx-auto px-6">
         <div className="max-w-2xl mx-auto">
-          <div className="bg-accent/20 border-2 border-accent rounded-lg p-4 mb-8">
-            <p className="font-bold text-center text-lg">
-              ⚠️ Pedido Mínimo: 500 piezas por orden
-            </p>
-            <p className="text-sm text-muted-foreground text-center mt-2">
-              Para pedidos menores, consulte disponibilidad
+          <div className="text-center mb-12">
+            <p className="eyebrow">Mayoreo</p>
+            <h2 className="section-title mt-4">
+              Solicita tu <span className="brass-text">cotización</span>
+            </h2>
+            <p className="mt-5 inline-flex items-center gap-3 rounded-full border border-primary/30 bg-secondary px-5 py-2 text-sm">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-primary">Pedido mínimo</span>
+              <span className="font-medium">500 piezas por orden · menores, consulta disponibilidad</span>
             </p>
           </div>
 
           {items.length > 0 && (
-            <Card className="border-2 border-accent mb-6">
+            <Card className="mb-6 border-primary/30 shadow-card">
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
                   <span>Productos Seleccionados ({getTotalItems()} piezas)</span>
@@ -140,11 +142,8 @@ Detalles: ${formData.notes}`;
             </Card>
           )}
 
-          <Card className="border-2">
+          <Card className="border-border shadow-card">
             <CardHeader className="text-center">
-              <CardTitle className="text-3xl font-black">
-                Solicita tu <span className="text-accent">Cotización o Información</span>
-              </CardTitle>
               <CardDescription className="text-base">
                 {items.length > 0 
                   ? "Tus productos seleccionados se incluirán automáticamente"
@@ -259,7 +258,7 @@ Detalles: ${formData.notes}`;
                       />
                     </div>
 
-                    <Button type="submit" variant="racing" size="lg" className="w-full">
+                    <Button type="submit" variant="primary" size="lg" className="w-full">
                       <ShoppingCart className="mr-2" />
                       Solicitar Cotización
                     </Button>
@@ -360,7 +359,7 @@ Detalles: ${formData.notes}`;
                       />
                     </div>
 
-                    <Button type="submit" variant="racing" size="lg" className="w-full">
+                    <Button type="submit" variant="dark" size="lg" className="w-full">
                       <Info className="mr-2" />
                       Solicitar Información
                     </Button>

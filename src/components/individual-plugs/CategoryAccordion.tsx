@@ -27,17 +27,17 @@ export const CategoryAccordion = ({
   return (
     <AccordionItem 
       value={category.categoria}
-      className="bg-card rounded-lg shadow-lg border-2 border-border overflow-hidden"
+      className="bg-card rounded-md border border-border shadow-card overflow-hidden"
     >
-      <AccordionTrigger className="px-6 py-4 hover:bg-muted/50">
+      <AccordionTrigger className="px-6 py-5 hover:bg-secondary/60 hover:no-underline">
         <div className="flex-1 text-left pr-4">
-          <h3 className="text-xl font-bold text-dark-yellow mb-1 drop-shadow-md">
+          <h3 className="text-xl font-semibold mb-1">
             {translateCategory(category.categoria)}
           </h3>
           <p className="text-sm text-muted-foreground font-normal">
             {category.descripcion}
           </p>
-          <p className="text-xs text-accent font-semibold mt-2">
+          <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.18em] text-primary">
             {category.items.length} productos disponibles
           </p>
         </div>
@@ -57,11 +57,11 @@ export const CategoryAccordion = ({
           return (
             <div key={groupIndex} className="space-y-3">
               <div className="flex items-center gap-2">
-                <div className={`h-[2px] flex-1 bg-gradient-to-r rounded-full ${isOddGroup ? 'from-yellow-500/50' : 'from-primary/30'} to-transparent`} />
-                <span className={`text-xs font-bold px-2 ${isOddGroup ? 'text-yellow-600' : 'text-primary/70'}`}>
-                  Grupo {groupNumber} {isOddGroup ? '⚡' : ''}
+                <div className="h-px flex-1 bg-border" />
+                <span className={`font-mono text-[0.68rem] uppercase tracking-[0.15em] px-2 ${isOddGroup ? 'text-primary' : 'text-muted-foreground'}`}>
+                  Grupo {String(groupNumber).padStart(2, "0")}
                 </span>
-                <div className={`h-[2px] flex-1 bg-gradient-to-l rounded-full ${isOddGroup ? 'from-yellow-500/50' : 'from-primary/30'} to-transparent`} />
+                <div className="h-px flex-1 bg-border" />
               </div>
               {group.map(({ plug, plugIndex }) => {
                 const id = plug.NumeroParte;
